@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>For Sarauniya ✦</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  background:#010106;
+}
+
+body{
+  font-family:Georgia,serif;
+  color:#fff;
+}
+
+#scene{
+  position:fixed;
+  inset:0;
+  overflow:hidden;
+  background:
+    radial-gradient(
+      circle at 50% 50%,
+      #171020 0%,
+      #05030a 48%,
+      #010106 100%
+    );
+}
+
+canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+#stars{
+  z-index:1;
+}
+
+#fx{
+  z-index:2;
+}
+
+#ui{
+  position:absolute;
+  inset:0;
+  z-index:20;
+  pointer-events:none;
+}
+
+.center{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+  max-width:430px;
+  text-align:center;
+}
+
+.kicker{
+  font-family:Arial,sans-serif;
+  font-size:8px;
+  letter-spacing:6px;
+  color:#8d7898;
+  margin-bottom:24px;
+}
+
+.text{
+  font-size:clamp(28px,8vw,46px);
+  line-height:1.35;
+  font-weight:normal;
+  opacity:0;
+  transform:translateY(18px) scale(.96);
+  transition:1.2s ease;
+}
+
+.text.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+.text span{
+  color:#dfa8eb;
+}
+
+.sub{
+  margin-top:20px;
+  color:#aaa0b0;
+  font-size:14px;
+  line-height:1.9;
+  opacity:0;
+  transition:1s ease .3s;
+}
+
+.sub.show{
+  opacity:1;
+}
+
+#tap{
+  position:absolute;
+  z-index:30;
+  bottom:8%;
+  left:50%;
+  transform:translateX(-50%);
+  pointer-events:auto;
+
+  border:1px solid rgba(222,170,236,.3);
+  background:rgba(180,90,210,.08);
+  color:#dcb0e7;
+
+  padding:14px 25px;
+  border-radius:50px;
+
+  font-family:Arial,sans-serif;
+  font-size:8px;
+  letter-spacing:4px;
+
+  opacity:0;
+  transition:.8s ease;
+}
+
+#tap.show{
+  opacity:1;
+}
+
+#tap:active{
+  transform:translateX(-50%) scale(.9);
+}
+
+/* NAME */
+
+#name{
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%) scale(.2);
+
+  font-size:clamp(42px,12vw,72px);
+  letter-spacing:5px;
+
+  color:#e5b4ef;
+
+  text-shadow:
+    0 0 10px #d89bea,
+    0 0 35px rgba(215,130,235,.8),
+    0 0 90px rgba(170,70,210,.5);
+
+  opacity:0;
+  z-index:8;
+
+  white-space:nowrap;
+
+  transition:
+    transform 2s cubic-bezier(.15,.9,.15,1),
+    opacity 1.5s ease;
+}
+
+#name.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+#name.breathe{
+  animation:
+    breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe{
+  0%,100%{
+    transform:translate(-50%,-50%) scale(1);
+  }
+  50%{
+    transform:translate(-50%,-50%) scale(1.045);
+  }
+}
+
+/* PLANET */
+
+#planet{
+  position:absolute;
+  left:50%;
+  top:50%;
+
+  width:110px;
+  height:110px;
+
+  border-radius:50%;
+
+  background:
+    radial-gradient(
+      circle at 35% 30%,
+      #f1c5ff,
+      #a75ac7 25%,
+      #4a185f 55%,
+      #160b22 80%
+    );
+
+  box-shadow:
+    0 0 30px rgba(206,123,235,.6),
+    0 0 100px rgba(174,74,215,.35);
+
+  transform:translate(-50%,-50%) scale(0);
+  opacity:0;
+
+  z-index:7;
+
+  transition:
+    transform 1.4s cubic-bezier(.2,1.3,.2,1),
+    opacity 1s ease;
+}
+
+#planet.show{
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+#planet::after{
+  content:"";
+  position:absolute;
+  inset:-22px;
+
+  border:
+    1px solid
+    rgba(218,163,235,.25);
+
+  border-radius:50%;
+
+  transform:rotate(-18deg) scaleY(.35);
+}
+
+/* ORBITS */
+
+.orbit{
+  position:absolute;
+  left:50%;
+  top:50%;
+
+  border:1px solid rgba(210,164,228,.15);
+  border-radius:50%;
+
+  pointer-events:none;
+}
+
+.o1{
+  width:210px;
+  height:75px;
+  transform:translate(-50%,-50%) rotate(-15deg);
+}
+
+.o2{
+  width:290px;
+  height:105px;
+  transform:translate(-50%,-50%) rotate(24deg);
+}
+
+.o3{
+  width:370px;
+  height:135px;
+  transform:translate(-50%,-50%) rotate(-35deg);
+}
+
+.moon{
+  position:absolute;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+
+  background:#eedcff;
+
+  box-shadow:
+    0 0 12px #e3b5ef;
+
+  left:50%;
+  top:50%;
+}
+
+/* FINAL */
+
+#final{
+  position:absolute;
+  inset:0;
+
+  z-index:100;
+
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  padding:28px;
+
+  text-align:center;
+
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      #38203e 0%,
+      #0a050c 55%,
+      #010103 100%
+    );
+
+  opacity:0;
+  pointer-events:none;
+
+  transition:1.8s ease;
+}
+
+#final.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.finalInner{
+  width:100%;
+  max-width:430px;
+}
+
+.finalKicker{
+  font-family:Arial,sans-serif;
+  font-size:8px;
+  letter-spacing:5px;
+  color:#94799a;
+  margin-bottom:25px;
+}
+
+.finalTitle{
+  font-size:clamp(28px,8vw,45px);
+  line-height:1.45;
+  font-weight:normal;
+}
+
+.finalTitle span{
+  color:#dfa8eb;
+}
+
+.finalText{
+  margin-top:25px;
+  color:#b9adb9;
+  font-size:14px;
+  line-height:1.95;
+}
+
+.finalName{
+  margin-top:28px;
+  font-size:23px;
+  color:#e0afe9;
+}
+
+.again{
+  margin-top:28px;
+  padding:12px 20px;
+  border-radius:50px;
+  border:1px solid rgba(220,170,232,.2);
+  background:rgba(220,170,232,.05);
+  color:#b99cbe;
+  font-family:Arial,sans-serif;
+  font-size:8px;
+  letter-spacing:3px;
+}
+
+/* HEARTBEAT FLASH */
+
+#flash{
+  position:absolute;
+  inset:0;
+  z-index:12;
+  background:#ead4ef;
+  opacity:0;
+  pointer-events:none;
+}
+
+#flash.go{
+  animation:flash .55s ease;
+}
+
+@keyframes flash{
+  0%{opacity:0}
+  20%{opacity:.16}
+  100%{opacity:0}
+}
+
+/* MOBILE */
+
+@media(max-height:650px){
+
+  .text{
+    font-size:27px;
+  }
+
+  .sub{
+    font-size:12px;
+  }
+
+  #planet{
+    width:85px;
+    height:85px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<div id="scene">
+
+<canvas id="stars"></canvas>
+<canvas id="fx"></canvas>
+
+<div id="planet"></div>
+
+<div class="orbit o1"></div>
+<div class="orbit o2"></div>
+<div class="orbit o3"></div>
+
+<div class="moon" id="moon"></div>
+
+<div id="name">
+  SARAUNIYA
+</div>
+
+<div id="flash"></div>
+
+
+<div id="ui">
+
+  <div class="center">
+
+    <div
+      class="kicker"
+      id="kicker"
+    ></div>
+
+    <div
+      class="text"
+      id="text"
+    ></div>
+
+    <div
+      class="sub"
+      id="sub"
+    ></div>
+
+  </div>
+
+  <button id="tap">
+    TAP
+  </button>
+
+</div>
+
+
+<div id="final">
+
+  <div class="finalInner">
+
+    <div class="finalKicker">
+      FROM MY LITTLE UNIVERSE
+    </div>
+
+    <div class="finalTitle">
+
+      My favorite place
+      <br>
+      isn't a place.
+
+      <br><br>
+
+      <span>
+        It's wherever you are.
+      </span>
+
+    </div>
+
+    <div class="finalText">
+
+      So whenever life feels heavy,
+      look at the sky.
+
+      <br><br>
+
+      Somewhere underneath
+      all those stars...
+
+      <br>
+
+      there's a slightly crazy boy
+      smiling because you exist.
+
+    </div>
+
+    <div class="finalName">
+      Sarauniya ta 👑💜
+    </div>
+
+    <button
+      class="again"
+      onclick="location.reload()"
+    >
+      TRAVEL AGAIN ✦
+    </button>
+
+  </div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   CANVAS SETUP
+===================================================== */
+
+const stars =
+  document.getElementById("stars");
+
+const fx =
+  document.getElementById("fx");
+
+const sctx =
+  stars.getContext("2d");
+
+const fctx =
+  fx.getContext("2d");
+
+let W =
+  innerWidth;
+
+let H =
+  innerHeight;
+
+function resize(){
+
+  W=innerWidth;
+  H=innerHeight;
+
+  const d=devicePixelRatio;
+
+  stars.width=W*d;
+  stars.height=H*d;
+
+  fx.width=W*d;
+  fx.height=H*d;
+
+  stars.style.width=W+"px";
+  stars.style.height=H+"px";
+
+  fx.style.width=W+"px";
+  fx.style.height=H+"px";
+
+  sctx.setTransform(d,0,0,d,0,0);
+  fctx.setTransform(d,0,0,d,0,0);
+
+}
+
+resize();
+
+addEventListener(
+  "resize",
+  resize
+);
+
+
+/* =====================================================
+   STARS
+===================================================== */
+
+const starData=[];
+
+for(let i=0;i<850;i++){
+
+  starData.push({
+
+    x:Math.random()*W,
+    y:Math.random()*H,
+
+    r:Math.random()*1.5+.2,
+
+    a:Math.random()*.7+.1,
+
+    tw:Math.random()*Math.PI*2,
+
+    speed:
+      Math.random()*.015+.005
+
+  });
+
+}
+
+function drawStars(){
+
+  sctx.clearRect(
+    0,0,W,H
+  );
+
+  for(const s of starData){
+
+    s.tw+=s.speed;
+
+    const alpha=
+      s.a*
+      (.45+
+      Math.sin(s.tw)*.45);
+
+    sctx.beginPath();
+
+    sctx.arc(
+      s.x,
+      s.y,
+      s.r,
+      0,
+      Math.PI*2
+    );
+
+    sctx.fillStyle=
+      `rgba(224,190,235,${alpha})`;
+
+    sctx.fill();
+
+  }
+
+  requestAnimationFrame(
+    drawStars
+  );
+
+}
+
+drawStars();
+
+
+/* =====================================================
+   TRAVEL PARTICLES
+===================================================== */
+
+const particles=[];
+
+function createParticle(){
+
+  return {
+
+    x:W/2,
+    y:H/2,
+
+    vx:
+      (Math.random()-.5)*
+      20,
+
+    vy:
+      (Math.random()-.5)*
+      20,
+
+    life:1,
+
+    size:
+      Math.random()*2.4+.5,
+
+    drag:.97
+
+  };
+
+}
+
+function burst(amount=500){
+
+  for(let i=0;i<amount;i++){
+
+    const p=
+      createParticle();
+
+    const angle=
+      Math.random()*
+      Math.PI*2;
+
+    const speed=
+      Math.random()*13+3;
+
+    p.vx=
+      Math.cos(angle)*
+      speed;
+
+    p.vy=
+      Math.sin(angle)*
+      speed;
+
+    particles.push(p);
+
+  }
+
+}
+
+function drawParticles(){
+
+  fctx.clearRect(
+    0,0,W,H
+  );
+
+  for(let i=particles.length-1;i>=0;i--){
+
+    const p=
+      particles[i];
+
+    p.x+=p.vx;
+    p.y+=p.vy;
+
+    p.vx*=p.drag;
+    p.vy*=p.drag;
+
+    p.life-=.012;
+
+    if(p.life<=0){
+
+      particles.splice(i,1);
+      continue;
+
+    }
+
+    fctx.beginPath();
+
+    fctx.arc(
+      p.x,
+      p.y,
+      p.size,
+      0,
+      Math.PI*2
+    );
+
+    fctx.fillStyle=
+      `rgba(224,169,239,${p.life})`;
+
+    fctx.shadowBlur=12;
+
+    fctx.shadowColor=
+      "rgba(205,117,235,.8)";
+
+    fctx.fill();
+
+    fctx.shadowBlur=0;
+
+  }
+
+  requestAnimationFrame(
+    drawParticles
+  );
+
+}
+
+drawParticles();
+
+
+/* =====================================================
+   UI
+===================================================== */
+
+const kicker=
+  document.getElementById("kicker");
+
+const text=
+  document.getElementById("text");
+
+const sub=
+  document.getElementById("sub");
+
+const tap=
+  document.getElementById("tap");
+
+const name=
+  document.getElementById("name");
+
+const planet=
+  document.getElementById("planet");
+
+const moon=
+  document.getElementById("moon");
+
+const flash=
+  document.getElementById("flash");
+
+const final=
+  document.getElementById("final");
+
+let step=0;
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function message(
+  k,
+  t,
+  s=""
+){
+
+  text.classList.remove("show");
+  sub.classList.remove("show");
+
+  setTimeout(()=>{
+
+    kicker.textContent=k;
+
+    text.innerHTML=t;
+
+    sub.textContent=s;
+
+    text.classList.add("show");
+
+    if(s)
+      sub.classList.add("show");
+
+  },400);
+
+}
+
+
+/* =====================================================
+   INITIAL
+===================================================== */
+
+message(
+  "A QUESTION",
+  "Who are you<br>looking for?",
+  "I think the universe already knows."
+);
+
+tap.classList.add("show");
+
+
+/* =====================================================
+   TAP
+===================================================== */
+
+tap.addEventListener(
+  "click",
+  next
+);
+
+let locked=false;
+
+function next(){
+
+  if(locked)
+    return;
+
+  locked=true;
+
+  setTimeout(
+    ()=>locked=false,
+    900
+  );
+
+  step++;
+
+
+/* =====================================================
+   1 — LAUNCH
+===================================================== */
+
+  if(step===1){
+
+    message(
+      "READY?",
+      "Then hold on.",
+      "We're going somewhere."
+    );
+
+    burst(300);
+
+    return;
+  }
+
+
+/* =====================================================
+   2 — SPACE
+===================================================== */
+
+  if(step===2){
+
+    message(
+      "WELCOME",
+      "Look around.",
+      "Sometimes the most beautiful things are hidden in the dark."
+    );
+
+    burst(650);
+
+    return;
+  }
+
+
+/* =====================================================
+   3 — NAME
+===================================================== */
+
+  if(step===3){
+
+    text.classList.remove("show");
+    sub.classList.remove("show");
+
+    burst(900);
+
+    setTimeout(()=>{
+
+      name.classList.add("show");
+
+    },500);
+
+    setTimeout(()=>{
+
+      name.classList.add("breathe");
+
+    },2300);
+
+    return;
+  }
+
+
+/* =====================================================
+   4 — NAME REVEAL
+===================================================== */
+
+  if(step===4){
+
+    name.classList.remove(
+      "breathe"
+    );
+
+    name.style.opacity="0";
+
+    burst(1300);
+
+    flash.classList.remove("go");
+
+    void flash.offsetWidth;
+
+    flash.classList.add("go");
+
+    setTimeout(()=>{
+
+      planet.classList.add("show");
+
+    },800);
+
+    setTimeout(()=>{
+
+      message(
+        "AND THEN I REALIZED",
+        "You became<br><span>my world.</span>",
+        "Not literally. Don't panic. 😂"
+      );
+
+    },1800);
+
+    return;
+  }
+
+
+/* =====================================================
+   5 — ORBITS
+===================================================== */
+
+  if(step===5){
+
+    message(
+      "MY LITTLE UNIVERSE",
+      "Everything seems<br>to orbit you.",
+      "Your voice. Your smile. Even the way you tell me to eat. 😭"
+    );
+
+    startOrbit();
+
+    return;
+  }
+
+
+/* =====================================================
+   6 — STOP TIME
+===================================================== */
+
+  if(step===6){
+
+    message(
+      "WAIT",
+      "Everything stopped.",
+      ""
+    );
+
+    particles.length=0;
+
+    setTimeout(()=>{
+
+      flash.classList.remove("go");
+
+      void flash.offsetWidth;
+
+      flash.classList.add("go");
+
+    },500);
+
+    return;
+  }
+
+
+/* =====================================================
+   7 — STAR
+===================================================== */
+
+  if(step===7){
+
+    message(
+      "ONE LITTLE STAR",
+      "Watch it.",
+      "There's something I want it to tell you."
+    );
+
+    starTraveler();
+
+    return;
+  }
+
+
+/* =====================================================
+   8 — REALIZATION
+===================================================== */
+
+  if(step===8){
+
+    message(
+      "IT'S SIMPLE",
+      "My favorite place<br>isn't a place.",
+      ""
+    );
+
+    return;
+  }
+
+
+/* =====================================================
+   9 — ANSWER
+===================================================== */
+
+  if(step===9){
+
+    message(
+      "",
+      "<span>It's wherever you are.</span>",
+      ""
+    );
+
+    burst(1500);
+
+    return;
+  }
+
+
+/* =====================================================
+   10 — FINAL
+===================================================== */
+
+  if(step===10){
+
+    tap.style.opacity="0";
+
+    setTimeout(()=>{
+
+      final.classList.add(
+        "show"
+      );
+
+    },1200);
+
+  }
+
+}
+
+
+/* =====================================================
+   ORBITS
+===================================================== */
+
+let orbitAngle=0;
+
+function startOrbit(){
+
+  function orbit(){
+
+    orbitAngle+=.018;
+
+    const rx=145;
+    const ry=52;
+
+    const x=
+      W/2+
+      Math.cos(orbitAngle)*
+      rx;
+
+    const y=
+      H/2+
+      Math.sin(orbitAngle)*
+      ry;
+
+    moon.style.left=
+      x+"px";
+
+    moon.style.top=
+      y+"px";
+
+    requestAnimationFrame(
+      orbit
+    );
+
+  }
+
+  orbit();
+
+}
+
+
+/* =====================================================
+   STAR TRAVELER
+===================================================== */
+
+function starTraveler(){
+
+  const star=
+    document.createElement("div");
+
+  star.style.position="absolute";
+
+  star.style.width="7px";
+  star.style.height="7px";
+
+  star.style.borderRadius="50%";
+
+  star.style.background="#fff";
+
+  star.style.boxShadow=
+    "0 0 12px #fff,0 0 35px #dfa4ee,0 0 80px #b55dd0";
+
+  star.style.left="8%";
+  star.style.top="70%";
+
+  star.style.zIndex="15";
+
+  star.style.transition=
+    "all 4s cubic-bezier(.2,.7,.2,1)";
+
+  document
+    .getElementById("scene")
+    .appendChild(star);
+
+  requestAnimationFrame(()=>{
+
+    star.style.left="50%";
+    star.style.top="50%";
+
+  });
+
+  setTimeout(()=>{
+
+    star.remove();
+
+    burst(500);
+
+  },4300);
+
+}
+
+
+/* =====================================================
+   TOUCH PARTICLE BURSTS
+===================================================== */
+
+document
+  .getElementById("scene")
+  .addEventListener(
+    "touchstart",
+    e=>{
+
+      if(step<10){
+
+        const touch=
+          e.touches[0];
+
+        for(let i=0;i<12;i++){
+
+          const p=
+            createParticle();
+
+          p.x=touch.clientX;
+          p.y=touch.clientY;
+
+          const a=
+            Math.random()*
+            Math.PI*2;
+
+          const speed=
+            Math.random()*5+1;
+
+          p.vx=
+            Math.cos(a)*speed;
+
+          p.vy=
+            Math.sin(a)*speed;
+
+          particles.push(p);
+
+        }
+
+      }
+
+    },
+    {passive:true}
+  );
+
+</script>
+
+</body>
+</html>
